@@ -13,8 +13,21 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: process.env.LOCAL_PREVIEW === "1",
   },
   async redirects() {
-    // The portfolio index moved to /work in the 2026 redesign.
-    return [{ source: "/portfolio", destination: "/work", permanent: true }];
+    const canonical = "https://elitetechsolutions.com.ng";
+    return [
+      // The old personal domain and www both move to the company domain,
+      // keeping the path and query, so existing links and search results
+      // still land. /api stays served on every host: webhooks (Resend) and
+      // other callers don't follow redirects.
+      ...["ugobuildsweb.name.ng", "www.ugobuildsweb.name.ng", "www.elitetechsolutions.com.ng"].map((host) => ({
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${canonical}/:path`,
+        permanent: true,
+      })),
+      // The portfolio index moved to /work in the 2026 redesign.
+      { source: "/portfolio", destination: "/work", permanent: true },
+    ];
   },
   // The receipt PDF route embeds these fonts (₦ glyph) and the default logo.
   outputFileTracingIncludes: {
