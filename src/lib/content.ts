@@ -5,11 +5,16 @@ import type { Testimonial } from "@/components/home/testimonials";
 
 export const DEFAULT_CONTACT_EMAIL = "elitetechsolutions607@gmail.com";
 export const DEFAULT_WHATSAPP_NUMBER = "2349065606430";
-export const DEFAULT_HERO_HEADLINE = "I build digital products people actually use.";
+/// Fallbacks for the admin-editable copy (Site content). Keep in step with
+/// scripts/rebrand-content.ts, which wrote these to the database.
+export const DEFAULT_HERO_HEADLINE = "We engineer digital solutions that move businesses forward.";
 export const DEFAULT_HERO_INTRO =
-  "I design and engineer websites, web applications and SaaS platforms, taking ideas from a first conversation to a product running in production.";
+  "Elite Tech Solutions designs and builds websites, web and mobile applications, AI-powered automation and custom software for businesses, organisations and founders who want technology that works as hard as they do.";
 export const DEFAULT_ABOUT_BIO =
-  "I'm Ugochukwu, an independent software engineer. I build websites, web applications and SaaS products end to end, from the interface people touch to the database, payments and infrastructure underneath.\n\nI work directly with founders and businesses. No account managers, no hand-offs. We start by understanding the problem, then I design, build and ship it, and keep you in the loop the whole way.\n\nWhat I care about is simple: products that are fast, feel considered, and are built well enough that any engineer could pick them up after me.";
+  "Elite Tech Solutions (ETS) is a technology company that helps businesses, organisations, startups and individuals solve real problems with well-engineered software.\n\nWe don't simply build websites. We design and engineer the digital systems a business runs on: the website customers find, the platforms teams work in, the payments and data underneath, and the automation that saves hours every week.\n\nEvery engagement starts with understanding how your business works, and ends with technology you own, that performs, and that keeps improving with ongoing support.";
+export const DEFAULT_FOOTER_BIO =
+  "A technology company engineering websites, applications, AI-powered automation and custom software for businesses, organisations and founders.";
+export const DEFAULT_AVAILABILITY = "Now taking on new projects";
 
 /// Memoized per request: the layout, its metadata and the page all read
 /// settings, and this keeps that to one query on the small connection pool.

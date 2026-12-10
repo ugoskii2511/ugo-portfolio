@@ -8,6 +8,9 @@ import { Testimonials } from "@/components/home/testimonials";
 import { FinalCta } from "@/components/home/final-cta";
 import { PromoSpotlight } from "@/components/home/promo-spotlight";
 import { SolutionsOverview } from "@/components/home/solutions-overview";
+import { WhyChooseUs } from "@/components/home/why-choose-us";
+import { LogoMark } from "@/components/site/logo";
+import { FOUNDER, SITE_NAME } from "@/lib/site";
 import { ProjectFeature } from "@/components/work/project-feature";
 import { SectionIntro } from "@/components/site/section-intro";
 import { Wrap } from "@/components/site/wrap";
@@ -18,6 +21,7 @@ import { getShowcaseProjects } from "@/lib/projects";
 import { buildVerifiedStack } from "@/lib/stack";
 import {
   DEFAULT_ABOUT_BIO,
+  DEFAULT_AVAILABILITY,
   DEFAULT_CONTACT_EMAIL,
   DEFAULT_HERO_HEADLINE,
   DEFAULT_HERO_INTRO,
@@ -59,7 +63,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero
-        availabilityStatus={settings?.availabilityStatus ?? "Open for new projects"}
+        availabilityStatus={settings?.availabilityStatus ?? DEFAULT_AVAILABILITY}
         heroHeadline={settings?.heroHeadline ?? DEFAULT_HERO_HEADLINE}
         heroIntro={settings?.heroIntro ?? DEFAULT_HERO_INTRO}
         consoleProjects={consoleProjects}
@@ -87,12 +91,17 @@ export default async function HomePage() {
         <Wrap>
           <SectionIntro
             index="01"
-            label="Capabilities"
-            title={<span id="capabilities-title">Not just websites. Complete digital products.</span>}
-            description="Four kinds of work, one standard: considered design on top of engineering that holds up in production."
+            label="Our services"
+            title={<span id="capabilities-title">We don&apos;t just build websites. We engineer digital solutions.</span>}
+            description="Seven disciplines under one roof, so the website, the platform behind it and the automation around it are designed to work together."
           />
           <div className="mt-14 lg:mt-20">
             <CapabilityList capabilities={CAPABILITIES} projectNames={projectNames} />
+          </div>
+          <div className="mt-10">
+            <LinkButton href="/services" variant="secondary">
+              Explore all services
+            </LinkButton>
           </div>
         </Wrap>
       </section>
@@ -104,12 +113,12 @@ export default async function HomePage() {
           <Wrap>
             <SectionIntro
               index="02"
-              label="Selected work"
-              title={<span id="work-title">Real products, live in production.</span>}
-              description="Platforms, stores and sites for real businesses, all live today."
+              label="Our projects"
+              title={<span id="work-title">Selected work, live and in use.</span>}
+              description="Platforms, stores and websites delivered for real businesses and organisations."
               action={
                 <LinkButton href="/work" variant="secondary">
-                  All work ({projects.length})
+                  All projects ({projects.length})
                 </LinkButton>
               }
             />
@@ -122,12 +131,26 @@ export default async function HomePage() {
         </section>
       )}
 
+      <section aria-labelledby="why-title" className="border-t border-line py-24 sm:py-32">
+        <Wrap>
+          <SectionIntro
+            index="03"
+            label="Why choose us"
+            title={<span id="why-title">A technology partner, not just a vendor.</span>}
+            description="What every Elite Tech Solutions client can count on, from the first conversation to long after launch."
+          />
+          <div className="mt-14 lg:mt-20">
+            <WhyChooseUs />
+          </div>
+        </Wrap>
+      </section>
+
       {processSteps.length > 0 && (
         <section aria-labelledby="process-title" className="border-t border-line py-24 sm:py-32">
           <Wrap>
             <SectionIntro
-              index="03"
-              label="Process"
+              index="04"
+              label="How we work"
               title={<span id="process-title">From first conversation to production.</span>}
               description="A clear path with no black boxes. You always know what's happening, what's next, and why."
             />
@@ -142,24 +165,33 @@ export default async function HomePage() {
         <Wrap className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-3">
             <p className="label-mono flex items-center gap-3">
-              <span className="text-accent-bright">04</span>
+              <span className="text-accent-bright">05</span>
               <span aria-hidden className="h-px w-6 bg-line-strong" />
-              About
+              About us
             </p>
           </Reveal>
           <Reveal className="lg:col-span-9">
             <h2 id="about-title" className="display text-balance text-[2.5rem] sm:text-5xl lg:text-6xl">
-              Ugochukwu Chukwu Christian.
-              <span className="block text-muted">Engineer. Product builder.</span>
+              {SITE_NAME}.
+              <span className="block text-muted">Innovation. Engineering. Excellence.</span>
             </h2>
             <div className="mt-10 grid gap-10 md:grid-cols-2">
-              <p className="text-pretty text-lg leading-relaxed text-fg/85">{bioLead}</p>
+              <div>
+                <p className="text-pretty text-lg leading-relaxed text-fg/85">{bioLead}</p>
+                <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
+                  <LogoMark className="h-11 w-11" />
+                  <div>
+                    <p className="font-medium">{FOUNDER.name}</p>
+                    <p className="font-mono text-xs text-faint">{FOUNDER.role}</p>
+                  </div>
+                </div>
+              </div>
               <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-6 border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                 {[
-                  ["Focus", "Web apps, SaaS & websites"],
-                  ["Works", "End to end, solo"],
-                  ["Based", "Nigeria"],
-                  ["Clients", "Worldwide, remote"],
+                  ["What we do", "Websites, apps, AI & custom software"],
+                  ["Who we serve", "Businesses, organisations & founders"],
+                  ["Headquarters", "Abuja, Nigeria"],
+                  ["Clients", "Worldwide, remote-first"],
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="label-mono">{label}</dt>
@@ -169,7 +201,7 @@ export default async function HomePage() {
               </dl>
             </div>
             <LinkButton href="/about" variant="secondary" className="mt-10">
-              More about me
+              More about the company
             </LinkButton>
           </Reveal>
         </Wrap>
@@ -178,10 +210,10 @@ export default async function HomePage() {
       <section aria-labelledby="stack-title" className="border-t border-line py-24 sm:py-32">
         <Wrap>
           <SectionIntro
-            index="05"
-            label="Stack"
-            title={<span id="stack-title">Tools with a track record.</span>}
-            description="Counted from what's actually running in shipped projects, and in this site."
+            index="06"
+            label="Technology"
+            title={<span id="stack-title">Modern tools with a track record.</span>}
+            description="Counted from what's actually running in delivered projects, and in this site."
           />
           <div className="mt-14 lg:mt-20">
             <StackGrid verified={verified} toolkit={toolkit} />
@@ -193,7 +225,7 @@ export default async function HomePage() {
         <section aria-labelledby="reviews-title" className="border-t border-line py-24 sm:py-32">
           <Wrap>
             <SectionIntro
-              index="06"
+              index="07"
               label="Client words"
               title={<span id="reviews-title">In their words.</span>}
               action={

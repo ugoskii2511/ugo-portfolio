@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = found;
   const description = project.sale
     ? `${project.name} is for sale for ${formatPrice(project.sale)}: full source code, database and domain included. ${project.lead}`
-    : `${project.lead} ${project.category} project by Ugochukwu Chukwu Christian.`;
+    : `${project.lead} ${project.category} project by Elite Tech Solutions.`;
   return {
     title: project.sale ? `${project.name} for sale: ${formatPrice(project.sale)}` : `${project.name}: ${project.category}`,
     description,

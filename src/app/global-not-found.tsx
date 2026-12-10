@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Page not found — Ugochukwu.dev",
+  title: "Page not found — Elite Tech Solutions",
   description: "The page you are looking for does not exist.",
   robots: { index: false },
 };
@@ -28,7 +28,7 @@ export default function GlobalNotFound() {
         <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
         <main className="mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12">
           <Link href="/" className="label-mono inline-flex min-h-11 items-center hover:text-fg">
-            Ugochukwu.dev
+            Elite Tech Solutions
           </Link>
           <p className="label-mono mt-10">Error 404</p>
           <h1 className="display mt-6 max-w-3xl text-balance text-5xl sm:text-7xl">
@@ -38,7 +38,7 @@ export default function GlobalNotFound() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#4f79ff]"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3d68f5]"
             >
               Back home
             </Link>
@@ -46,7 +46,7 @@ export default function GlobalNotFound() {
               href="/work"
               className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-fg transition hover:bg-white/5"
             >
-              See the work
+              Explore our work
             </Link>
           </div>
         </main>

@@ -9,7 +9,7 @@ import { DEFAULT_CONTACT_EMAIL, getSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Client reviews",
-  description: "What clients say about working with Ugochukwu Chukwu Christian, in their own words.",
+  description: "What clients say about working with Elite Tech Solutions, in their own words.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -32,7 +32,7 @@ export default async function ReviewsPage() {
             headingLevel={1}
             label="Client reviews"
             title="In their words."
-            description="Unedited feedback from people I've built for. Every review is submitted by the client and approved before it appears."
+            description="Unedited feedback from the people we've built for. Every review is submitted by the client and approved before it appears."
             action={<ReviewModalTrigger />}
           />
 

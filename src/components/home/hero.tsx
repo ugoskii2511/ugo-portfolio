@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { Wrap } from "@/components/site/wrap";
 import { LinkButton } from "@/components/site/button";
 import { BookButton } from "@/components/site/book-button";
+import { SITE_TAGLINE } from "@/lib/site";
 import { HeroConsole, type ConsoleProject } from "@/components/home/hero-console";
 
 /// Splits the (admin-editable, plain-text) headline into words so each can
@@ -40,14 +41,17 @@ export function Hero({
 
       <Wrap className="grid gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-28 lg:pt-24">
         <div className="lg:col-span-7">
-          <p className="reveal-up inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.02] py-1.5 pl-3 pr-4 text-xs text-muted">
-            <span className="live-dot" aria-hidden />
-            {availabilityStatus}
-          </p>
+          <div className="reveal-up flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.02] py-1.5 pl-3 pr-4 text-xs text-muted">
+              <span className="live-dot" aria-hidden />
+              {availabilityStatus}
+            </p>
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-accent-bright">{SITE_TAGLINE}</p>
+          </div>
 
           <h1
             id="hero-title"
-            className="display mt-7 text-balance text-[2.9rem] sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]"
+            className="display mt-7 text-balance text-[2.7rem] sm:text-6xl lg:text-[4.4rem] xl:text-[5rem]"
           >
             <RevealWords text={heroHeadline} startDelay={120} />
           </h1>
@@ -63,12 +67,12 @@ export function Hero({
             className="reveal-up mt-9 flex flex-wrap items-center gap-3"
             style={{ animationDelay: "640ms" }}
           >
-            <LinkButton href="#work" size="lg">
-              Explore my work
-            </LinkButton>
-            <BookButton size="lg" variant="secondary" magnetic>
-              Start a project
+            <BookButton size="lg" magnetic>
+              Start a Project
             </BookButton>
+            <LinkButton href="/work" size="lg" variant="secondary">
+              Explore Our Work
+            </LinkButton>
           </div>
 
           <dl
@@ -76,9 +80,9 @@ export function Hero({
             style={{ animationDelay: "760ms" }}
           >
             {[
-              ["Builds", "Web · Apps · SaaS"],
-              ["Scope", "Concept → production"],
-              ["Based", "Nigeria · remote"],
+              ["We build", "Web · Mobile · AI"],
+              ["For", "Businesses & founders"],
+              ["From", "Abuja, for the world"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="label-mono !text-[0.62rem]">{label}</dt>

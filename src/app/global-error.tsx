@@ -43,7 +43,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => unstable_retry()}
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#4f79ff]"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3d68f5]"
             >
               Try again
             </button>

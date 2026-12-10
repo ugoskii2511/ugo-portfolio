@@ -4,7 +4,7 @@ import { ReviewForm } from "@/components/review-form";
 
 export const metadata: Metadata = {
   title: "Leave a review",
-  description: "Worked with Ugochukwu Chukwu Christian? Share your experience.",
+  description: "Worked with Elite Tech Solutions? Share your experience.",
   alternates: { canonical: "/review" },
 };
 
@@ -18,7 +18,7 @@ export default function LeaveReviewPage() {
             How did it go?
           </h1>
           <p className="reveal-up mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted" style={{ animationDelay: "160ms" }}>
-            If we&apos;ve worked together, an honest review helps future clients decide, and helps me get better.
+            If we&apos;ve worked together, an honest review helps future clients decide, and helps us get better.
             Reviews appear once approved.
           </p>
         </div>

@@ -7,9 +7,10 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { AnnouncementBanner } from "@/components/announcement-banner";
 import { PageViewTracker } from "@/components/page-view-tracker";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { FOUNDER, SITE_DESCRIPTION, SITE_NAME, SITE_SHORT_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { PROMO } from "@/lib/promo";
 import { getServiceCategories } from "@/lib/get-service-categories";
-import { getSettings } from "@/lib/content";
+import { DEFAULT_CONTACT_EMAIL, DEFAULT_FOOTER_BIO, DEFAULT_WHATSAPP_NUMBER, getSettings } from "@/lib/content";
 
 // Announcements, projects, and reviews are managed live from the admin
 // dashboard, so every page needs to be rendered per-request rather than
@@ -27,7 +28,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050608",
+  themeColor: "#050a17",
   colorScheme: "dark",
 };
 
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteName = settings?.siteName ?? SITE_NAME;
   const siteTagline = settings?.siteTagline ?? SITE_TAGLINE;
   const siteDescription = settings?.siteDescription ?? SITE_DESCRIPTION;
-  const title = `${siteName} — ${siteTagline}`;
+  const title = `${siteName} (${SITE_SHORT_NAME}) — ${siteTagline}`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -45,18 +46,23 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s — ${siteName}`,
     },
     description: siteDescription,
-    applicationName: "Ugochukwu.dev",
-    authors: [{ name: siteName, url: SITE_URL }],
+    applicationName: siteName,
+    authors: [{ name: FOUNDER.name, url: `${SITE_URL}/about` }],
     creator: siteName,
+    publisher: siteName,
     keywords: [
-      "software engineer",
-      "web developer",
+      "Elite Tech Solutions",
+      "ETS",
+      "technology company Nigeria",
+      "software development company Abuja",
+      "website design and development",
       "web application development",
-      "SaaS development",
-      "Next.js developer",
-      "React developer",
-      "Nigeria",
-      "Abuja",
+      "mobile app development",
+      "AI solutions and automation",
+      "UI/UX design",
+      "e-commerce development",
+      "custom software development",
+      "website maintenance",
     ],
     openGraph: {
       type: "website",
@@ -74,34 +80,48 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const DEFAULT_CONTACT_EMAIL = "elitetechsolutions607@gmail.com";
-const DEFAULT_WHATSAPP_NUMBER = "2349065606430";
-const DEFAULT_FOOTER_BIO =
-  "Independent software engineer building websites, web applications and SaaS products, from first idea to production.";
-
 function buildJsonLd(email: string, name: string, tagline: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name,
-        jobTitle: tagline,
+        alternateName: SITE_SHORT_NAME,
+        slogan: tagline,
         description,
         url: SITE_URL,
         email,
-        image: `${SITE_URL}/logo.jpg`,
-        address: { "@type": "PostalAddress", addressCountry: "NG" },
-        knowsAbout: ["Web development", "Web applications", "SaaS", "Next.js", "React", "TypeScript"],
-        sameAs: ["https://www.tiktok.com/@ugoskii_51", "https://www.snapchat.com/add/ugoskii_51"],
+        logo: `${SITE_URL}/ets-logo.png`,
+        image: `${SITE_URL}/ets-logo.png`,
+        address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
+        areaServed: "Worldwide",
+        knowsAbout: [
+          "Website design and development",
+          "Web applications",
+          "Mobile applications",
+          "AI solutions and automation",
+          "UI/UX design",
+          "E-commerce",
+          "Custom software",
+        ],
+        founder: { "@id": `${SITE_URL}/#founder` },
+        sameAs: SOCIAL_LINKS.map((link) => link.href),
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#founder`,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.role,
+        worksFor: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Ugochukwu.dev",
-        publisher: { "@id": `${SITE_URL}/#person` },
+        name,
+        publisher: { "@id": `${SITE_URL}/#organization` },
       },
     ],
   };
@@ -178,6 +198,7 @@ export default async function RootLayout({
             whatsappNumber={whatsappNumber}
             footerBio={footerBio}
             reviewsVisible={reviewsVisible}
+            promoActive={PROMO.active}
           />
         </Providers>
       </body>

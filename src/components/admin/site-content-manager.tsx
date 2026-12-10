@@ -179,7 +179,7 @@ export function SiteContentManager({
 
       <div className="flex min-w-0 flex-col gap-5">
         <Section id="hero" title="Homepage hero" description="The first thing visitors read.">
-          {text("availabilityStatus", "Availability badge", 100, "The small pill above the headline.", { placeholder: "Open for new projects" })}
+          {text("availabilityStatus", "Availability badge", 100, "The small pill above the headline.", { placeholder: "Now taking on new projects" })}
           {text("heroHeadline", "Headline", 150, "Plain text. Each word animates in on load.")}
           {area("heroIntro", "Intro paragraph", 600, 3)}
         </Section>

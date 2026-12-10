@@ -106,11 +106,11 @@ export default async function PromoPage() {
             </div>
 
             <div className="reveal-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
-              <LinkButton href={whatsappUrl} arrow="out" aria-label="Message me on WhatsApp for a free consultation (opens in a new tab)">
+              <LinkButton href={whatsappUrl} arrow="out" aria-label="Message us on WhatsApp for a free consultation (opens in a new tab)">
                 DM for a free consultation
               </LinkButton>
               <LinkButton href="/work" variant="secondary">
-                See my work
+                See our work
               </LinkButton>
             </div>
           </div>
@@ -210,10 +210,10 @@ export default async function PromoPage() {
               {PROMO.closing}
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-muted">
-              {PROMO.showPrice ? `${promoPrice()} with ${PROMO.bonus.toLowerCase()}.` : `A professional website with ${PROMO.bonus.toLowerCase()}.`} Only {PROMO.slots} slots, so message me to claim yours.
+              {PROMO.showPrice ? `${promoPrice()} with ${PROMO.bonus.toLowerCase()}.` : `A professional website with ${PROMO.bonus.toLowerCase()}.`} Only {PROMO.slots} slots, so message us to claim yours.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <LinkButton href={whatsappUrl} arrow="out" aria-label="Message me on WhatsApp for a free consultation (opens in a new tab)">
+              <LinkButton href={whatsappUrl} arrow="out" aria-label="Message us on WhatsApp for a free consultation (opens in a new tab)">
                 DM for a free consultation
               </LinkButton>
               <LinkButton href="/contact" variant="secondary">

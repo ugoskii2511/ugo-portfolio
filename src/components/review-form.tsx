@@ -101,7 +101,7 @@ export function ReviewForm({ onSuccess }: { onSuccess?: () => void }) {
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           rows={4}
-          placeholder="Tell us about your experience working with Ugochukwu..."
+          placeholder="Tell us about your experience working with Elite Tech Solutions..."
           className="field resize-none"
         />
       </label>
@@ -111,7 +111,7 @@ export function ReviewForm({ onSuccess }: { onSuccess?: () => void }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#4f79ff] disabled:opacity-60"
+        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3d68f5] disabled:opacity-60"
       >
         {status === "submitting" ? (
           <Loader2 className="h-4 w-4 animate-spin" />

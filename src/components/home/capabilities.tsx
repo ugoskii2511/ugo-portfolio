@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { clsx } from "clsx";
-import { Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import type { Capability } from "@/lib/capabilities";
 
 export function CapabilityList({
@@ -25,7 +25,7 @@ export function CapabilityList({
         const examples = capability.examples.filter((slug) => projectNames[slug]);
         return (
           <li
-            key={capability.title}
+            key={capability.key}
             className="border-b border-line"
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setActive(index);
@@ -88,7 +88,7 @@ export function CapabilityList({
                   </ul>
                   {examples.length > 0 && (
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm lg:col-start-2">
-                      <span className="label-mono">Shipped</span>
+                      <span className="label-mono">Selected work</span>
                       {examples.map((slug, i) => (
                         <span key={slug} className="inline-flex items-center gap-3">
                           <Link
@@ -101,6 +101,15 @@ export function CapabilityList({
                         </span>
                       ))}
                     </p>
+                  )}
+                  {capability.solution && (
+                    <Link
+                      href={`/solutions/${capability.solution}`}
+                      className="inline-flex items-center gap-2 text-sm text-accent-bright transition-colors hover:text-fg lg:col-start-2"
+                    >
+                      See the packaged solution
+                      <ArrowRight aria-hidden className="h-4 w-4" />
+                    </Link>
                   )}
                 </div>
               </div>

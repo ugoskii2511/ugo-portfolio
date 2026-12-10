@@ -42,7 +42,7 @@ export function AuditRequestForm() {
         <CheckCircle2 className="h-14 w-14 text-accent-bright" aria-hidden />
         <h2 className="text-xl font-semibold">Request received</h2>
         <p className="max-w-sm text-sm text-muted">
-          Thanks. I&apos;ll look at {values.website ? "your website" : "your business"} myself and email you what I find. There&apos;s no
+          Thanks. We&apos;ll look at {values.website ? "your website" : "your business"} by hand and email you what we find. There&apos;s no
           automated report and no obligation.
         </p>
       </div>
@@ -89,7 +89,7 @@ export function AuditRequestForm() {
       </label>
       <label className="flex flex-col gap-1.5 text-sm">
         <span className="font-medium text-fg/90">
-          Anything you&apos;d like me to look at? <span className="font-normal text-faint">(optional)</span>
+          Anything you&apos;d like us to look at? <span className="font-normal text-faint">(optional)</span>
         </span>
         <textarea maxLength={2000} rows={4} value={values.message} onChange={set("message")} className="field resize-none" />
       </label>
@@ -105,7 +105,7 @@ export function AuditRequestForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#4f79ff] disabled:opacity-60"
+        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3d68f5] disabled:opacity-60"
       >
         {status === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         Request my free audit

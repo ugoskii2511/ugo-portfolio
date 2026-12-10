@@ -518,18 +518,18 @@ export const TIMELINE_OPTIONS = opts("As soon as possible", "Within 1 month", "1
 
 /// Shared delivery process for every offering.
 export const PROCESS = [
-  { title: "Tell me about your business", text: "Send the enquiry form or message me. I'll ask what you need and how you work today." },
+  { title: "Tell us about your business", text: "Send the enquiry form or message us. We'll ask what you need and how you work today." },
   { title: "Receive a tailored recommendation", text: "You get a recommendation that fits your goals and budget, not a one-size package." },
   { title: "Approve the scope and quotation", text: "A written scope and quotation, so you know exactly what's included before work starts." },
-  { title: "Development and implementation", text: "I build and configure it, with progress updates along the way." },
-  { title: "Review, testing and revisions", text: "You test it, I fix and refine, and we check it works on real devices." },
+  { title: "Development and implementation", text: "We build and configure it, with progress updates along the way." },
+  { title: "Review, testing and revisions", text: "You test it, we fix and refine, and together we check it works on real devices." },
   { title: "Deployment, handover and support", text: "It goes live, you're shown how to use it, and agreed support follows." },
 ];
 
 export const WHY = [
   { title: "Built around your requirements", text: "Every solution starts from how your business actually works." },
   { title: "Responsive and accessible", text: "Works on phones, tablets and desktops, and for people using assistive technology." },
-  { title: "Clear communication", text: "You deal with me directly: no account managers, no surprises." },
+  { title: "Clear communication", text: "You work directly with the people building your solution: no middlemen, no surprises." },
   { title: "Sensible security", text: "Server-side checks, private data kept private, and access by role." },
   { title: "Maintainable code", text: "Clean, documented work any developer can pick up later." },
   { title: "Structured delivery and agreed support", text: "A written scope, staged delivery and support after launch." },

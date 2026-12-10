@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Admin — Ugochukwu.dev",
+    default: "Admin — Elite Tech Solutions",
     template: "%s — Admin",
   },
   robots: { index: false, follow: false },

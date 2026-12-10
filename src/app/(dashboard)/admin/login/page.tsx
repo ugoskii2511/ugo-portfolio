@@ -22,10 +22,8 @@ export default async function AdminLoginPage({
         <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
         <div aria-hidden className="accent-glow absolute -bottom-40 -left-40 -z-10 h-[36rem] w-[36rem]" />
         <div className="flex items-center gap-2.5">
-          <Image src="/logo.jpg" alt="" width={28} height={28} className="rounded-[7px] ring-1 ring-white/10" />
-          <span className="font-semibold tracking-tight">
-            Ugochukwu<span className="text-muted">.dev</span>
-          </span>
+          <Image src="/ets-logo.png" alt="" width={28} height={28} className="shrink-0 rounded-[7px]" />
+          <span className="font-semibold tracking-tight">Elite Tech Solutions</span>
         </div>
         <div>
           <p className="label-mono flex items-center gap-3">
@@ -33,7 +31,7 @@ export default async function AdminLoginPage({
             Control center
           </p>
           <p className="display mt-6 max-w-md text-5xl">
-            The private side of <span className="text-accent-bright">Ugochukwu.dev.</span>
+            The private side of <span className="text-accent-bright">Elite Tech Solutions.</span>
           </p>
           <p className="mt-6 max-w-sm text-muted">Projects, leads, reviews and site content, in one place.</p>
         </div>
@@ -43,10 +41,8 @@ export default async function AdminLoginPage({
       <div className="flex items-center justify-center px-5 py-16 sm:px-8">
         <div className="w-full max-w-sm">
           <div className="mb-10 flex items-center gap-2.5 lg:hidden">
-            <Image src="/logo.jpg" alt="" width={28} height={28} className="rounded-[7px] ring-1 ring-white/10" />
-            <span className="font-semibold tracking-tight">
-              Ugochukwu<span className="text-muted">.dev</span>
-            </span>
+            <Image src="/ets-logo.png" alt="" width={28} height={28} className="shrink-0 rounded-[7px]" />
+            <span className="font-semibold tracking-tight">Elite Tech Solutions</span>
           </div>
           <p className="label-mono">Admin</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">Sign in</h1>

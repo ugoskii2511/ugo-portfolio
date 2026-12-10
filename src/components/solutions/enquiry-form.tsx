@@ -48,7 +48,7 @@ export function EnquiryForm({ initialService, lockService = false }: { initialSe
     if (contact.fullName.trim().length < 2) e.fullName = "Enter your full name";
     if (!/^\S+@\S+\.\S+$/.test(contact.email.trim())) e.email = "Enter a valid email address";
     if (!/^[+\d][\d\s()-]{6,}$/.test(contact.phone.trim())) e.phone = "Enter a valid phone or WhatsApp number";
-    if (contact.description.trim().length < 10) e.description = "Tell me a little more about the project (at least 10 characters)";
+    if (contact.description.trim().length < 10) e.description = "Tell us a little more about the project (at least 10 characters)";
     if (!contact.budget) e.budget = "Choose a budget range";
     if (!contact.timeline) e.timeline = "Choose a timeline";
     for (const f of solution?.fields ?? []) {
@@ -103,7 +103,7 @@ export function EnquiryForm({ initialService, lockService = false }: { initialSe
         <CheckCircle2 className="h-14 w-14 text-accent-bright" aria-hidden />
         <h3 className="text-2xl font-semibold tracking-tight">Enquiry received</h3>
         <p className="max-w-md text-muted">
-          Thank you, {contact.fullName.split(" ")[0]}. Your {solution?.name} enquiry is with me and I&apos;ll reply by email or WhatsApp, usually the same day.
+          Thank you, {contact.fullName.split(" ")[0]}. Your {solution?.name} enquiry is with us and we&apos;ll reply by email or WhatsApp, usually the same day.
         </p>
         {whatsappUrl && (
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md")}>

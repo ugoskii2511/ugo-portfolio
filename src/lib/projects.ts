@@ -362,7 +362,7 @@ const PROJECT_META: Record<string, ProjectMeta> = {
     name: "Elite Flyers",
     slug: "elite-flyers",
     category: "Brand & design studio",
-    lead: "The website for my own Abuja design agency: print, branding, digital and clothing.",
+    lead: "The website for the founder's own Abuja design agency: print, branding, digital and clothing.",
     caseStudy: {
       role: "Owner. Designed and built.",
       challenge:

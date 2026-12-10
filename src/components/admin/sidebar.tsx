@@ -151,10 +151,10 @@ function subscribeCollapsed(listener: () => void) {
 function Brand({ collapsed, onClick }: { collapsed?: boolean; onClick?: () => void }) {
   return (
     <Link href="/admin" onClick={onClick} className="group flex min-h-11 items-center gap-2.5 rounded-md" aria-label="Admin overview">
-      <Image src="/logo.jpg" alt="" width={28} height={28} className="shrink-0 rounded-[7px] ring-1 ring-white/10" />
+      <Image src="/ets-logo.png" alt="" width={28} height={28} className="shrink-0 rounded-[7px]" />
       {!collapsed && (
         <span className="truncate text-[0.95rem] font-semibold tracking-tight">
-          Ugochukwu<span className="text-muted transition-colors group-hover:text-accent-bright">.dev</span>
+          ETS
           <span className="ml-2 rounded-md border border-line-strong px-1.5 py-0.5 align-middle font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">
             admin
           </span>

@@ -22,7 +22,7 @@ export default function SolutionsPage() {
             headingLevel={1}
             label="Business Solutions"
             title="More than websites. Complete digital solutions for growing businesses."
-            description="From custom software and intelligent automation to digital business infrastructure, I help businesses work smarter, serve customers better and grow with technology."
+            description="From custom software and intelligent automation to digital business infrastructure, we help businesses work smarter, serve customers better and grow with technology."
             action={
               <div className="flex flex-wrap gap-3">
                 <LinkButton href="#enquire">Get an estimate</LinkButton>
@@ -55,7 +55,7 @@ export default function SolutionsPage() {
 
       <section aria-labelledby="why-title" className="border-t border-line py-20 sm:py-24">
         <Wrap>
-          <SectionIntro label="Why work with me" title={<span id="why-title">What you can count on.</span>} />
+          <SectionIntro label="Why work with us" title={<span id="why-title">What you can count on.</span>} />
           <div className="mt-12">
             <WhyList />
           </div>
@@ -66,8 +66,8 @@ export default function SolutionsPage() {
         <Wrap>
           <SectionIntro
             label="Enquiry & estimate"
-            title={<span id="enquire-title">Tell me what you need.</span>}
-            description="Choose a solution, pick the features you need and see your scope take shape. I reply by email or WhatsApp, usually the same day."
+            title={<span id="enquire-title">Tell us what you need.</span>}
+            description="Choose a solution, pick the features you need and see your scope take shape. We reply by email or WhatsApp, usually the same day."
           />
           <div className="mt-12">
             <EnquiryForm />

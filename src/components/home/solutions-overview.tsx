@@ -14,8 +14,8 @@ export function SolutionsOverview() {
       <Wrap>
         <SectionIntro
           label="Business Solutions"
-          title={<span id="solutions-title">More than websites. Complete digital solutions for growing businesses.</span>}
-          description="Custom software, automation, AI tools and digital infrastructure, built around how your business works."
+          title={<span id="solutions-title">Ready-made business solutions, tailored to you.</span>}
+          description="Proven packages for automation, AI assistants, e-commerce, schools and digital identity, configured around how your business works."
           action={
             <LinkButton href="/solutions" variant="secondary">
               All solutions

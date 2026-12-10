@@ -153,13 +153,13 @@ export function BookingModalProvider({
                   <CheckCircle2 className="h-14 w-14 text-accent-bright" />
                   <h3 id="booking-title" className="text-2xl font-semibold tracking-tight">You&apos;re all set</h3>
                   <p className="text-sm text-muted">
-                    A WhatsApp chat with Ugochukwu should have opened in a new tab. If it
+                    A WhatsApp chat with Elite Tech Solutions should have opened in a new tab. If it
                     didn&apos;t, tap the button below.
                   </p>
                   <button
                     type="button"
                     onClick={close}
-                    className="mt-2 min-h-11 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#4f79ff]"
+                    className="mt-2 min-h-11 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#3d68f5]"
                   >
                     Done
                   </button>
@@ -168,7 +168,7 @@ export function BookingModalProvider({
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div>
                     <p className="label-mono">New project</p>
-                    <h3 id="booking-title" className="mt-3 text-2xl font-semibold tracking-tight">Tell me what you&apos;re building</h3>
+                    <h3 id="booking-title" className="mt-3 text-2xl font-semibold tracking-tight">Tell us about your project</h3>
                     <p className="mt-1 text-sm text-muted">
                       Fill this in and we&apos;ll continue the conversation on WhatsApp.
                     </p>
@@ -243,7 +243,7 @@ export function BookingModalProvider({
                       value={details}
                       onChange={(event) => setDetails(event.target.value)}
                       rows={3}
-                      placeholder="Tell me a bit about what you need..."
+                      placeholder="Tell us a bit about what you need..."
                       className="field resize-none"
                     />
                   </label>
@@ -255,7 +255,7 @@ export function BookingModalProvider({
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#4f79ff] disabled:opacity-60"
+                    className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3d68f5] disabled:opacity-60"
                   >
                     {status === "submitting" ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

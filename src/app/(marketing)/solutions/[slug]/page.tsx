@@ -191,7 +191,7 @@ export default async function SolutionPage({ params }: Props) {
             </div>
             {related.length > 0 && (
               <div className="rounded-2xl border border-line p-6">
-                <h3 className="label-mono">Related work in my portfolio</h3>
+                <h3 className="label-mono">Related projects</h3>
                 <ul className="mt-4 flex flex-col gap-3 text-sm">
                   {related.map((r) => (
                     <li key={r.slug}>
@@ -215,7 +215,7 @@ export default async function SolutionPage({ params }: Props) {
             <h2 id="enquire-title" className="display mt-4 text-3xl sm:text-5xl">
               {solution.cta}
             </h2>
-            <p className="mt-3 max-w-2xl text-muted">Answer a few questions and see your scope. I reply by email or WhatsApp, usually the same day.</p>
+            <p className="mt-3 max-w-2xl text-muted">Answer a few questions and see your scope. We reply by email or WhatsApp, usually the same day.</p>
           </Reveal>
           <div className="mt-10">
             <EnquiryForm initialService={solution.key} lockService />

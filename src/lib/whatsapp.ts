@@ -26,7 +26,7 @@ export function buildBookingMessage({
   // Labelled lines rather than a sentence template, so any project type
   // reads naturally ("Buy SwiftVTU (₦350,000)", "E-Commerce Store…").
   const subject = projectType === "General Inquiry" ? "General enquiry" : projectType;
-  return `Hello Ugochukwu, my name is ${name}.\n\nProject: ${subject}\nBudget: ${budget}\n\n${details}`;
+  return `Hello Elite Tech Solutions, my name is ${name}.\n\nProject: ${subject}\nBudget: ${budget}\n\n${details}`;
 }
 
 export function buildBookingWhatsAppUrl(

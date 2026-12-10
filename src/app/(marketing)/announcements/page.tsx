@@ -8,7 +8,7 @@ import { DEFAULT_CONTACT_EMAIL, getSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Announcements",
-  description: "Availability updates and news from Ugochukwu Chukwu Christian.",
+  description: "Availability updates and news from Elite Tech Solutions.",
   alternates: { canonical: "/announcements" },
 };
 
@@ -34,7 +34,7 @@ export default async function AnnouncementsPage() {
             headingLevel={1}
             label="Announcements"
             title="Updates."
-            description="Availability, openings and news, straight from me."
+            description="Availability, openings and company news."
           />
           <div className="mt-14 lg:mt-20">
             {announcements.length === 0 ? (

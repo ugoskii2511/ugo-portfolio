@@ -50,7 +50,7 @@ export function SaleFeatures({ sale, projectName }: { sale: Sale; projectName: s
 
 function SaleCta({ sale, projectName }: { sale: Sale; projectName: string }) {
   const price = formatPrice(sale);
-  const message = `Hi Ugochukwu, I'm interested in buying ${projectName} (${price}).`;
+  const message = `Hello Elite Tech Solutions, I'm interested in buying ${projectName} (${price}).`;
   const href = `${sale.whatsappUrl}?text=${encodeURIComponent(message)}`;
   return (
     <Reveal className="edge relative isolate mt-14 overflow-hidden rounded-[1.75rem] p-7 text-center sm:p-12">
@@ -64,7 +64,7 @@ function SaleCta({ sale, projectName }: { sale: Sale; projectName: string }) {
         Ready to own {projectName}?
       </h2>
       <p className="mx-auto mt-5 max-w-lg text-pretty leading-relaxed text-muted">
-        Message me on WhatsApp to ask questions, see it in action, or agree the handover.
+        Message us on WhatsApp to ask questions, see it in action, or agree the handover.
       </p>
       <a
         href={href}

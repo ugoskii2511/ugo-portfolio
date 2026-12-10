@@ -54,9 +54,9 @@ export function SalePanel({ sale, projectName }: { sale: Sale; projectName: stri
           )}
           <div className="mt-8 border-t border-line pt-6">
             <BookButton size="lg" magnetic service={`Buy ${projectName} (${price})`} budget={price}>
-              Contact me
+              Contact us
             </BookButton>
-            <p className="mt-3 text-xs text-faint">Ask anything before you buy. I usually reply the same day.</p>
+            <p className="mt-3 text-xs text-faint">Ask anything before you buy. We usually reply the same day.</p>
           </div>
         </div>
       </div>

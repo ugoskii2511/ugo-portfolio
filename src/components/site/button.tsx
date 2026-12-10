@@ -11,7 +11,7 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_24px_-8px_rgba(61,107,255,0.6)] hover:bg-[#4f79ff] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_32px_-8px_rgba(61,107,255,0.8)]",
+    "bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_24px_-8px_rgba(45,88,232,0.6)] hover:bg-[#3d68f5] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_32px_-8px_rgba(45,88,232,0.8)]",
   secondary:
     "border border-line-strong bg-white/[0.02] text-fg hover:border-white/25 hover:bg-white/[0.06]",
   ghost: "text-fg hover:text-accent-bright",

@@ -27,7 +27,7 @@ export default function AuditPage() {
             Is your website working for you?
           </h1>
           <p className="reveal-up mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted" style={{ animationDelay: "160ms" }}>
-            Send me your website and I&apos;ll review it myself, then email you a short, plain-English list of what&apos;s working and what
+            Send us your website and we&apos;ll review it by hand, then email you a short, plain-English list of what&apos;s working and what
             could be better. No cost and no obligation. No website yet? Ask anyway.
           </p>
           <ul className="reveal-up mt-8 flex flex-col gap-3 text-sm" style={{ animationDelay: "220ms" }}>

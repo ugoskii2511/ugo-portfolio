@@ -1,21 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { useBookingModal } from "@/components/booking-modal";
 import { BookButton } from "@/components/site/book-button";
 import { Wrap } from "@/components/site/wrap";
+import { Wordmark } from "@/components/site/logo";
 import { PROMO } from "@/lib/promo";
 
 const NAV_LINKS: { href: string; label: string; highlight?: boolean }[] = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  ...(PROMO.active ? [{ href: PROMO.path, label: "Offer", highlight: true }] : []),
+  { href: "/work", label: "Projects" },
   { href: "/solutions", label: "Solutions" },
+  ...(PROMO.active ? [{ href: PROMO.path, label: "Offer", highlight: true }] : []),
   { href: "/contact", label: "Contact" },
 ];
 
@@ -28,19 +28,10 @@ export function Brand({ onClick }: { onClick?: () => void }) {
     <Link
       href="/"
       onClick={onClick}
-      className="group flex min-h-11 items-center gap-2.5 rounded-md"
-      aria-label="Ugochukwu.dev home"
+      className="flex min-h-11 items-center rounded-md"
+      aria-label="Elite Tech Solutions home"
     >
-      <Image
-        src="/logo.jpg"
-        alt=""
-        width={28}
-        height={28}
-        className="rounded-[7px] ring-1 ring-white/10 transition-transform duration-500 group-hover:rotate-[-8deg]"
-      />
-      <span className="text-[0.95rem] font-semibold tracking-tight">
-        Ugochukwu<span className="text-muted transition-colors group-hover:text-accent-bright">.dev</span>
-      </span>
+      <Wordmark />
     </Link>
   );
 }
@@ -94,7 +85,7 @@ export function Navbar({ contactEmail }: { contactEmail: string }) {
         <Wrap className="flex h-16 items-center justify-between gap-6">
           <Brand onClick={() => setOpen(false)} />
 
-          <nav aria-label="Primary" className="hidden md:block">
+          <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1 rounded-full border border-line bg-white/[0.02] p-1">
               {NAV_LINKS.map((link) => {
                 const active = isActive(pathname, link.href);
@@ -118,9 +109,9 @@ export function Navbar({ contactEmail }: { contactEmail: string }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex">
+            <span className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               <BookButton size="md" className="!min-h-10 !py-2">
-                Let&apos;s work together
+                Start a project
               </BookButton>
             </span>
             <button
@@ -130,7 +121,7 @@ export function Navbar({ contactEmail }: { contactEmail: string }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line-strong md:hidden"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:hidden"
             >
               <span
                 aria-hidden
@@ -154,7 +145,7 @@ export function Navbar({ contactEmail }: { contactEmail: string }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-canvas md:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-canvas lg:hidden"
       >
         <Wrap className="flex min-h-full flex-col pb-10 pt-8">
           <nav aria-label="Mobile">
@@ -193,7 +184,7 @@ export function Navbar({ contactEmail }: { contactEmail: string }) {
               }}
               className="flex min-h-12 items-center justify-center rounded-full bg-accent text-sm font-medium text-white"
             >
-              Let&apos;s work together ↗
+              Start a project ↗
             </button>
             <a href={`mailto:${contactEmail}`} className="label-mono text-center break-all">
               {contactEmail}

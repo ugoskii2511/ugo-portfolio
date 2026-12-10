@@ -7,9 +7,9 @@ import { getShowcaseProjects } from "@/lib/projects";
 import { DEFAULT_CONTACT_EMAIL, getSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Projects",
   description:
-    "Selected work by Ugochukwu Chukwu Christian: fintech and VTU platforms, e-commerce stores, and websites for schools, agencies and businesses, all live in production.",
+    "Projects by Elite Tech Solutions: fintech and VTU platforms, marketplaces, e-commerce stores, and websites for schools, agencies and businesses.",
   alternates: { canonical: "/work" },
 };
 
@@ -22,9 +22,9 @@ export default async function WorkPage() {
         <Wrap>
           <SectionIntro
             headingLevel={1}
-            label="Work"
-            title="Everything here is live, and in use."
-            description="Platforms, stores and websites built for real businesses. Open any project for the story behind it."
+            label="Our projects"
+            title="Selected work by Elite Tech Solutions."
+            description="Platforms, stores and websites delivered for real businesses and organisations. Open any project for the story behind it: the challenge, our solution and the technology used."
           />
 
           {projects.length === 0 ? (

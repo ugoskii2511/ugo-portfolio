@@ -16,19 +16,19 @@ export function FinalCta({ contactEmail }: { contactEmail: string }) {
         <Reveal className="flex flex-col items-start">
           <p className="label-mono flex items-center gap-3">
             <span className="live-dot" aria-hidden />
-            Taking on new projects
+            Now taking on new projects
           </p>
           <h2 id="final-cta-title" className="display mt-8 max-w-5xl text-balance text-[2.75rem] sm:text-7xl lg:text-[6.5rem]">
-            Have an idea worth building?{" "}
-            <span className="text-accent-bright">Let&apos;s build it.</span>
+            Ready to build what&apos;s next?{" "}
+            <span className="text-accent-bright">Let&apos;s engineer it.</span>
           </h2>
           <p className="mt-8 max-w-lg text-pretty text-lg text-muted">
-            Tell me what you&apos;re making. You&apos;ll get a straight answer on scope, timeline and cost,
-            usually the same day.
+            Tell us about your project or the problem you need solved. You&apos;ll get a clear answer on
+            scope, timeline and cost, usually the same day.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <BookButton size="lg" magnetic>
-              Start a project
+              Start a Project
             </BookButton>
             <LinkButton href={`mailto:${contactEmail}`} variant="secondary" size="lg" arrow={false}>
               {contactEmail}

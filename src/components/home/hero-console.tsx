@@ -50,7 +50,7 @@ export function HeroConsole({ projects }: { projects: ConsoleProject[] }) {
       onBlur={() => setPaused(false)}
     >
       <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
-        <p className="label-mono !text-[0.65rem]">ugo / build — live work</p>
+        <p className="label-mono !text-[0.65rem]">ets / projects — live work</p>
         <p className="font-mono text-[0.65rem] tabular-nums text-faint" aria-hidden>
           {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
         </p>

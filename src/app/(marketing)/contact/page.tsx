@@ -5,7 +5,7 @@ import { DEFAULT_CONTACT_EMAIL, DEFAULT_WHATSAPP_NUMBER, getSettings } from "@/l
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with Ugochukwu Chukwu Christian. Reach out on WhatsApp, by email, or through the project form. Replies usually come the same day.",
+    "Start a project with Elite Tech Solutions. Reach us on WhatsApp, by email, or through the project form. Replies usually come the same day.",
   alternates: { canonical: "/contact" },
 };
 
