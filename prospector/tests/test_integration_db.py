@@ -36,7 +36,7 @@ def settings(conn):
     from app.settings import load_settings
 
     s = copy.deepcopy(load_settings(conn))
-    s["_portfolio_url"] = "https://ugobuildsweb.name.ng"
+    s["_portfolio_url"] = "https://elitetechsolutions.com.ng"
     return s
 
 

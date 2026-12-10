@@ -12,11 +12,11 @@ from app import autosend, mailer
 from app.settings import DEFAULTS
 
 SETTINGS = copy.deepcopy(DEFAULTS)
-SETTINGS["_portfolio_url"] = "https://ugobuildsweb.name.ng"
+SETTINGS["_portfolio_url"] = "https://elitetechsolutions.com.ng"
 
 
 def configured(monkeypatch):
-    cfg = dataclasses.replace(mailer.config, resend_api_key="re_test", outreach_from="Ugo <hello@ugobuildsweb.name.ng>", outreach_secret="s3cret")
+    cfg = dataclasses.replace(mailer.config, resend_api_key="re_test", outreach_from="Ugo <hello@elitetechsolutions.com.ng>", outreach_secret="s3cret")
     monkeypatch.setattr(mailer, "config", cfg)
     monkeypatch.setattr(autosend, "config", cfg)
     return cfg
@@ -53,8 +53,8 @@ def test_unsubscribe_tokens_are_signed():
 
 
 def test_html_version_is_escaped_and_linked():
-    html = mailer.to_html("Hi <b>team</b>,\n\nSee https://ugobuildsweb.name.ng/work.")
-    assert "&lt;b&gt;" in html and '<a href="https://ugobuildsweb.name.ng/work">' in html
+    html = mailer.to_html("Hi <b>team</b>,\n\nSee https://elitetechsolutions.com.ng/work.")
+    assert "&lt;b&gt;" in html and '<a href="https://elitetechsolutions.com.ng/work">' in html
 
 
 @respx.mock

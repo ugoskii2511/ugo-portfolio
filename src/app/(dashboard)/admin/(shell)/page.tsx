@@ -58,7 +58,7 @@ export default async function AdminOverviewPage() {
       <PageHeader
         eyebrow="Control center"
         title="Overview"
-        description="Traffic, leads and moderation across ugobuildsweb.name.ng, from the site's own first-party analytics."
+        description="Traffic, leads and moderation across elitetechsolutions.com.ng, from the site's own first-party analytics."
         actions={
           <>
             <LinkButton href="/admin/announcements?new=1" variant="secondary" size="sm" arrow={false}>

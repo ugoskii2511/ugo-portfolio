@@ -28,7 +28,7 @@ class Config:
     portfolio_url: str
     # Automatic email (Resend). Sending stays off until all three are set.
     resend_api_key: str | None = None
-    # e.g. "Ugochukwu Chukwu Christian <hello@ugobuildsweb.name.ng>" (a domain verified in Resend)
+    # e.g. "Ugochukwu Chukwu Christian <hello@elitetechsolutions.com.ng>" (a domain verified in Resend)
     outreach_from: str | None = None
     # Signs unsubscribe links; the website needs the same value to verify them.
     outreach_secret: str | None = None
@@ -41,7 +41,7 @@ class Config:
 
 
 def load_config() -> Config:
-    portfolio = (_env("PORTFOLIO_URL", "https://ugobuildsweb.name.ng") or "").rstrip("/")
+    portfolio = (_env("PORTFOLIO_URL", "https://elitetechsolutions.com.ng") or "").rstrip("/")
     return Config(
         database_url=_env("DATABASE_URL"),
         api_secret=_env("PROSPECTOR_API_SECRET"),

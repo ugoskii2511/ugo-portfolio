@@ -10,7 +10,7 @@ from app.scoring import score_prospect
 from app.settings import DEFAULTS
 
 SETTINGS = copy.deepcopy(DEFAULTS)
-SETTINGS["_portfolio_url"] = "https://ugobuildsweb.name.ng"
+SETTINGS["_portfolio_url"] = "https://elitetechsolutions.com.ng"
 
 NO_SITE = {
     "businessName": "Sunrise Academy",
@@ -67,7 +67,7 @@ def test_new_website_draft_uses_only_recorded_facts():
     assert draft.channel == "whatsapp"
     assert "Sunrise Academy" in draft.body
     assert "couldn't find a website" in draft.body
-    assert "https://ugobuildsweb.name.ng/work/prudential-international-school" in draft.body
+    assert "https://elitetechsolutions.com.ng/work/prudential-international-school" in draft.body
     # No statistics or invented numbers.
     assert not re.search(r"\d+\s*%", draft.body)
     assert {f["fact"] for f in draft.facts} >= {"source", "website_status", "portfolio_link"}
@@ -116,10 +116,10 @@ def test_messages_vary_per_business_but_are_stable():
 def test_whatsapp_is_short_and_email_has_optout():
     both = {**NO_SITE, "id": "x1", "email": "info@sunrise.ng"}
     wa = build_draft(both, None, SETTINGS, channel="whatsapp")
-    em = build_draft(both, None, SETTINGS, channel="email", unsubscribe_url="https://ugobuildsweb.name.ng/unsubscribe?p=x1&t=abc")
+    em = build_draft(both, None, SETTINGS, channel="email", unsubscribe_url="https://elitetechsolutions.com.ng/unsubscribe?p=x1&t=abc")
     assert wa.subject is None and len(wa.body) < 900 and "Best regards" not in wa.body
     assert "won't message again" in wa.body or "won't bother you again" in wa.body
-    assert em.subject and "https://ugobuildsweb.name.ng/unsubscribe?p=x1&t=abc" in em.body
+    assert em.subject and "https://elitetechsolutions.com.ng/unsubscribe?p=x1&t=abc" in em.body
     with pytest.raises(DraftError, match="no email"):
         build_draft(NO_SITE, None, SETTINGS, channel="email")
 
@@ -148,7 +148,7 @@ def test_email_html_is_safe_and_complete():
     assets = {"images": {"cmsa2z61z00003lfcdawvae1r": "https://img.example/s.jpg"}, "whatsapp": "2349065606430"}
     designed = copy.deepcopy(SETTINGS)
     designed["autosend"]["email_style"] = "designed"
-    d = build_draft(p, None, designed, channel="email", unsubscribe_url="https://ugobuildsweb.name.ng/unsubscribe?p=h1&t=x", assets=assets)
+    d = build_draft(p, None, designed, channel="email", unsubscribe_url="https://elitetechsolutions.com.ng/unsubscribe?p=h1&t=x", assets=assets)
     assert d.html and "<script" not in d.html.lower()
     assert "Sunrise &lt;Academy&gt; &amp; Co" in d.html  # business names are escaped
     assert "https://img.example/s.jpg" in d.html and "Prudential International School" in d.html

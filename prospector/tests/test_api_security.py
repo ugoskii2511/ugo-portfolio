@@ -10,7 +10,7 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def secrets(monkeypatch):
-    cfg = Config(None, "admin-secret-123", "cron-secret-456", None, "ua", "", "https://ugobuildsweb.name.ng")
+    cfg = Config(None, "admin-secret-123", "cron-secret-456", None, "ua", "", "https://elitetechsolutions.com.ng")
     monkeypatch.setattr(security, "config", cfg)
 
 
