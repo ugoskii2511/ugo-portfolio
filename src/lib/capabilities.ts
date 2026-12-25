@@ -1,79 +1,40 @@
-/// What Elite Tech Solutions offers. Positioning copy, so it lives in code;
-/// the detailed, bookable service catalogue stays admin-managed in the DB.
-/// `examples` are project slugs (see src/lib/projects.ts) of shipped work
-/// that shows the service; any that don't resolve to a live project are
-/// skipped. Leave it empty rather than list work that doesn't exist.
-/// `solution` links to a packaged offering on /solutions where one exists.
-export type Capability = {
-  key: string;
-  title: string;
-  summary: string;
-  includes: string[];
-  examples: string[];
-  solution?: string;
-};
+/// The services Elite Tech Solutions offers, in display order. Shown in the
+/// "What We Do" section (Home and /services) and offered in the enquiry
+/// forms. Keep the wording short and plain: no technical terms or prices.
+export const SERVICES = [
+  {
+    key: "website-development",
+    title: "Website Development",
+    description: "We build websites for businesses, online stores and personal brands.",
+  },
+  {
+    key: "web-apps",
+    title: "Web Apps",
+    description: "We build online tools your customers can use in their browser, such as booking systems and dashboards.",
+  },
+  {
+    key: "app-development",
+    title: "App Development",
+    description: "We turn your idea into an app that is easy to use.",
+  },
+  {
+    key: "graphic-design",
+    title: "Graphic Design",
+    description: "We design flyers, social media posts and other graphics for your brand.",
+  },
+  {
+    key: "motion-graphics",
+    title: "Motion Graphics Videos",
+    description: "We make animated videos that promote your business and grab attention.",
+  },
+  {
+    key: "3d-animation",
+    title: "3D Animated Videos",
+    description: "We bring your product or brand to life in 3D.",
+  },
+] as const;
 
-export const CAPABILITIES: Capability[] = [
-  {
-    key: "web",
-    title: "Web Development",
-    summary:
-      "Fast, secure company websites and landing pages that present your business properly and turn visitors into enquiries.",
-    includes: ["Corporate & brand websites", "Landing pages", "Content management", "Technical SEO", "Speed & accessibility"],
-    examples: ["prudential-international-school", "plot-one", "the-media-reborn"],
-  },
-  {
-    key: "custom-software",
-    title: "Custom Software Development",
-    summary:
-      "Web applications, dashboards and platforms built around how your organisation actually works, from portals to multi-user SaaS.",
-    includes: ["Web applications & portals", "Dashboards & admin panels", "SaaS platforms", "APIs & integrations", "Payments & wallets"],
-    examples: ["swiftvtu", "seed"],
-    solution: "business-automation",
-  },
-  {
-    key: "mobile",
-    title: "Mobile App Development",
-    summary:
-      "iOS and Android apps backed by the same secure APIs as your web platform, from first release to app store updates.",
-    includes: ["iOS & Android apps", "Mobile backends & APIs", "Push notifications", "App Store & Play Store release"],
-    examples: [],
-  },
-  {
-    key: "ai",
-    title: "AI Solutions & Automation",
-    summary:
-      "AI assistants and automated workflows that answer customers, cut repetitive admin and keep your team focused on the work that matters.",
-    includes: ["AI business assistants", "Customer-enquiry automation", "Workflow automation", "Reports & notifications", "Systems integration"],
-    examples: [],
-    solution: "ai-business-assistant",
-  },
-  {
-    key: "ui-ux",
-    title: "UI/UX Design",
-    summary:
-      "Interfaces designed around your users: clear journeys, considered layouts and a visual identity that carries across every screen.",
-    includes: ["User journeys & wireframes", "Interface design", "Design systems", "Responsive layouts", "Usability reviews"],
-    examples: ["nathan-in-4k", "elite-flyers"],
-  },
-  {
-    key: "ecommerce",
-    title: "E-commerce Solutions",
-    summary:
-      "Online stores with catalogues, carts, payments and order management, or WhatsApp ordering where that suits your customers better.",
-    includes: ["Online stores", "Paystack & Stripe payments", "Inventory & orders", "WhatsApp ordering", "Digital product sales"],
-    examples: ["pickbykay", "nzechukwus-books", "chimdys-collection"],
-    solution: "ecommerce",
-  },
-  {
-    key: "maintenance",
-    title: "Website Maintenance & Support",
-    summary:
-      "Ongoing care after launch: updates, security patches, monitoring, fixes and improvements, so your platform keeps working as you grow.",
-    includes: ["Updates & security patches", "Bug fixes", "Performance monitoring", "Content changes", "Hosting & domain support"],
-    examples: [],
-  },
-];
+export type ServiceKey = (typeof SERVICES)[number]["key"];
 
 /// "Why choose us", used on Home and Services.
 export const WHY_CHOOSE_US = [

@@ -1,13 +1,13 @@
 import { clsx } from "clsx";
 
-/// The ETS mark: a royal-blue tile with a geometric "E" whose middle stroke
-/// ends in a light-blue block. Same drawing as src/app/icon.svg. The
-/// gradient id is fixed (every copy defines the same gradient), so the mark
-/// also renders in Server Components, where useId is not available.
+/// The ETS mark: a royal-blue hexagon holding a ringed dot over two upward
+/// chevrons. Same drawing as src/app/icon.svg (traced from the brand logo
+/// file). The gradient id is fixed (every copy defines the same gradient),
+/// so the mark also renders in Server Components, where useId is not available.
 export function LogoMark({ className, title }: { className?: string; title?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 100 100"
       className={clsx("shrink-0", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
@@ -15,13 +15,21 @@ export function LogoMark({ className, title }: { className?: string; title?: str
     >
       <defs>
         <linearGradient id="ets-mark-gradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3a63f0" />
-          <stop offset="1" stopColor="#1c3cb8" />
+          <stop offset="0" stopColor="#4a7ff9" />
+          <stop offset="0.5" stopColor="#1a4ad6" />
+          <stop offset="1" stopColor="#1035b0" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="15" fill="url(#ets-mark-gradient)" />
-      <path fill="#fff" d="M18 16h28v6H24v7h14v6H24v7h22v6H18z" />
-      <rect x="41" y="29" width="5" height="6" fill="#9fb6ff" />
+      <path fill="url(#ets-mark-gradient)" d="M50 0 93.54 25v50L50 100 6.46 75V25z" />
+      <circle cx="50" cy="24.85" r="7.63" fill="#3b8aff" stroke="#fff" strokeWidth="3.12" />
+      <path
+        fill="none"
+        stroke="#fff"
+        strokeWidth="9.66"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M27.18 60.8 50 43.4l22.82 17.4M27.18 79.34 50 61.94l22.82 17.4"
+      />
     </svg>
   );
 }
@@ -30,7 +38,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
 export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className="h-8 w-8" />
+      <LogoMark className="h-9 w-9" />
       <span className="flex flex-col whitespace-nowrap leading-none">
         <span className="text-[0.95rem] font-semibold tracking-tight text-fg">Elite Tech Solutions</span>
         {!compact && (

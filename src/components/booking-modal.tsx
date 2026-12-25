@@ -11,7 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import { trackEvent } from "@/lib/track";
-import type { ServiceCategory } from "@/lib/services-data";
+import { SERVICES } from "@/lib/capabilities";
 
 type BookingModalContextValue = {
   /// `budget` pre-fills the budget field (e.g. a fixed purchase price).
@@ -30,13 +30,7 @@ export function useBookingModal() {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function BookingModalProvider({
-  children,
-  serviceCategories,
-}: {
-  children: ReactNode;
-  serviceCategories: ServiceCategory[];
-}) {
+export function BookingModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [projectType, setProjectType] = useState("");
   // The type the form was opened with. If it isn't one of the listed
@@ -220,18 +214,14 @@ export function BookingModalProvider({
                     >
                       {presetType &&
                         presetType !== "General Inquiry" &&
-                        !serviceCategories.some((category) => category.services.some((service) => service.title === presetType)) && (
+                        !SERVICES.some((service) => service.title === presetType) && (
                           <option value={presetType}>{presetType}</option>
                         )}
                       <option value="General Inquiry">General Inquiry / Not sure yet</option>
-                      {serviceCategories.map((category) => (
-                        <optgroup key={category.id} label={category.title}>
-                          {category.services.map((service) => (
-                            <option key={service.id} value={service.title}>
-                              {service.title}
-                            </option>
-                          ))}
-                        </optgroup>
+                      {SERVICES.map((service) => (
+                        <option key={service.key} value={service.title}>
+                          {service.title}
+                        </option>
                       ))}
                     </select>
                   </label>

@@ -9,7 +9,6 @@ import { AnnouncementBanner } from "@/components/announcement-banner";
 import { PageViewTracker } from "@/components/page-view-tracker";
 import { FOUNDER, SITE_DESCRIPTION, SITE_NAME, SITE_SHORT_NAME, SITE_TAGLINE, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { PROMO } from "@/lib/promo";
-import { getServiceCategories } from "@/lib/get-service-categories";
 import { DEFAULT_CONTACT_EMAIL, DEFAULT_FOOTER_BIO, DEFAULT_WHATSAPP_NUMBER, getSettings } from "@/lib/content";
 
 // Announcements, projects, and reviews are managed live from the admin
@@ -55,14 +54,12 @@ export async function generateMetadata(): Promise<Metadata> {
       "ETS",
       "technology company Nigeria",
       "software development company Abuja",
-      "website design and development",
-      "web application development",
-      "mobile app development",
-      "AI solutions and automation",
-      "UI/UX design",
-      "e-commerce development",
-      "custom software development",
-      "website maintenance",
+      "website development",
+      "web apps",
+      "app development",
+      "graphic design",
+      "motion graphics videos",
+      "3D animated videos",
     ],
     openGraph: {
       type: "website",
@@ -98,13 +95,12 @@ function buildJsonLd(email: string, name: string, tagline: string, description: 
         address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
         areaServed: "Worldwide",
         knowsAbout: [
-          "Website design and development",
-          "Web applications",
-          "Mobile applications",
-          "AI solutions and automation",
-          "UI/UX design",
-          "E-commerce",
-          "Custom software",
+          "Website development",
+          "Web apps",
+          "App development",
+          "Graphic design",
+          "Motion graphics videos",
+          "3D animated videos",
         ],
         founder: { "@id": `${SITE_URL}/#founder` },
         sameAs: SOCIAL_LINKS.map((link) => link.href),
@@ -152,11 +148,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [announcement, settings, serviceCategories] = await Promise.all([
-    getLatestAnnouncement(),
-    getSettings(),
-    getServiceCategories(),
-  ]);
+  const [announcement, settings] = await Promise.all([getLatestAnnouncement(), getSettings()]);
   const contactEmail = settings?.contactEmail ?? DEFAULT_CONTACT_EMAIL;
   const whatsappNumber = settings?.whatsappNumber ?? DEFAULT_WHATSAPP_NUMBER;
   const footerBio = settings?.footerBio ?? DEFAULT_FOOTER_BIO;
@@ -179,7 +171,7 @@ export default async function RootLayout({
             __html: safeJsonLd(buildJsonLd(contactEmail, siteName, siteTagline, siteDescription)),
           }}
         />
-        <Providers serviceCategories={serviceCategories} forcedTheme="dark">
+        <Providers forcedTheme="dark">
           <a
             href="#main"
             className="sr-only z-[70] rounded-full bg-accent px-4 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

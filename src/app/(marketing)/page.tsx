@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { Hero } from "@/components/home/hero";
-import { CapabilityList } from "@/components/home/capabilities";
+import { WhatWeDo } from "@/components/home/what-we-do";
 import { ProcessTimeline } from "@/components/home/process";
 import { StackGrid } from "@/components/home/stack-grid";
 import { Testimonials } from "@/components/home/testimonials";
@@ -16,7 +16,6 @@ import { SectionIntro } from "@/components/site/section-intro";
 import { Wrap } from "@/components/site/wrap";
 import { LinkButton } from "@/components/site/button";
 import { Reveal } from "@/components/reveal";
-import { CAPABILITIES } from "@/lib/capabilities";
 import { getShowcaseProjects } from "@/lib/projects";
 import { buildVerifiedStack } from "@/lib/stack";
 import {
@@ -56,7 +55,6 @@ export default async function HomePage() {
       domain: project.domain,
       imageUrl: project.imageUrl as string,
     }));
-  const projectNames = Object.fromEntries(projects.map((project) => [project.slug, project.name]));
   const { verified, toolkit } = buildVerifiedStack(projects.map((project) => project.stack));
   const bioLead = (settings?.aboutBio ?? DEFAULT_ABOUT_BIO).split(/\n\s*\n/)[0]?.trim();
 
@@ -87,22 +85,9 @@ export default async function HomePage() {
 
       <PromoSpotlight />
 
-      <section aria-labelledby="capabilities-title" className="py-24 sm:py-32">
+      <section id="services" aria-labelledby="what-we-do-title" className="scroll-mt-20 py-24 sm:py-32">
         <Wrap>
-          <SectionIntro
-            index="01"
-            label="Our services"
-            title={<span id="capabilities-title">We don&apos;t just build websites. We engineer digital solutions.</span>}
-            description="Seven disciplines under one roof, so the website, the platform behind it and the automation around it are designed to work together."
-          />
-          <div className="mt-14 lg:mt-20">
-            <CapabilityList capabilities={CAPABILITIES} projectNames={projectNames} />
-          </div>
-          <div className="mt-10">
-            <LinkButton href="/services" variant="secondary">
-              Explore all services
-            </LinkButton>
-          </div>
+          <WhatWeDo index="01" />
         </Wrap>
       </section>
 
@@ -188,7 +173,7 @@ export default async function HomePage() {
               </div>
               <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-6 border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                 {[
-                  ["What we do", "Websites, apps, AI & custom software"],
+                  ["What we do", "Websites, apps, graphics & videos"],
                   ["Who we serve", "Businesses, organisations & founders"],
                   ["Headquarters", "Abuja, Nigeria"],
                   ["Clients", "Worldwide, remote-first"],

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
-import { CAPABILITIES } from "@/lib/capabilities";
+import { SERVICES } from "@/lib/capabilities";
 import { trackEvent } from "@/lib/track";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -115,9 +115,9 @@ export function ContactForm() {
         <span className="font-medium text-fg/90">What do you need?</span>
         <select required value={projectType} onChange={(event) => setProjectType(event.target.value)} className="field">
           <option value="General Inquiry">General enquiry / not sure yet</option>
-          {CAPABILITIES.map((capability) => (
-            <option key={capability.key} value={capability.title}>
-              {capability.title}
+          {SERVICES.map((service) => (
+            <option key={service.key} value={service.title}>
+              {service.title}
             </option>
           ))}
         </select>

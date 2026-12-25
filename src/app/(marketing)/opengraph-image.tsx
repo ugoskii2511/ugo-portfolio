@@ -6,6 +6,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Elite Tech Solutions (ETS): we engineer digital solutions that move businesses forward.";
 
+/// The ETS mark (same drawing as src/app/icon.svg) as a data URI for Satori.
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7ff9"/><stop offset="0.5" stop-color="#1a4ad6"/><stop offset="1" stop-color="#1035b0"/></linearGradient></defs><path fill="url(#g)" d="M50 0 93.54 25v50L50 100 6.46 75V25z"/><circle cx="50" cy="24.85" r="7.63" fill="#3b8aff" stroke="#fff" stroke-width="3.12"/><path fill="none" stroke="#fff" stroke-width="9.66" stroke-linecap="round" stroke-linejoin="round" d="M27.18 60.8 50 43.4l22.82 17.4M27.18 79.34 50 61.94l22.82 17.4"/></svg>`;
+const MARK_SRC = `data:image/svg+xml;base64,${btoa(MARK_SVG)}`;
+
 export default function OpengraphImage() {
   const line = "rgba(160,180,255,0.07)";
   return new ImageResponse(
@@ -26,22 +30,8 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 15,
-              background: "linear-gradient(135deg, #3a63f0, #1c3cb8)",
-              display: "flex",
-              position: "relative",
-            }}
-          >
-            <div style={{ position: "absolute", left: 18, top: 16, width: 6, height: 32, background: "#fff" }} />
-            <div style={{ position: "absolute", left: 18, top: 16, width: 28, height: 6, background: "#fff" }} />
-            <div style={{ position: "absolute", left: 18, top: 29, width: 20, height: 6, background: "#fff" }} />
-            <div style={{ position: "absolute", left: 41, top: 29, width: 5, height: 6, background: "#9fb6ff" }} />
-            <div style={{ position: "absolute", left: 18, top: 42, width: 28, height: 6, background: "#fff" }} />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={MARK_SRC} width={68} height={68} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>{SITE_NAME}</div>
             <div style={{ fontSize: 18, color: "#86a2ff", letterSpacing: 4, marginTop: 4, display: "flex" }}>{`${SITE_SHORT_NAME} · TECHNOLOGY COMPANY`}</div>
