@@ -67,6 +67,32 @@ type ProjectMeta = {
 };
 
 const PROJECT_META: Record<string, ProjectMeta> = {
+  // Facts from the live site (jessica-portfolio-coral.vercel.app): rendered
+  // page copy and titles of /, /work, /about, /services and /contact, the
+  // contact form's fields, and its build (Next.js with Tailwind on Vercel).
+  cmy48qcnd0000hkm5klgtqa5z: {
+    matchName: "Jessica",
+    name: "Jessica",
+    slug: "jessica",
+    category: "Video editor",
+    lead: "The portfolio website for a professional video editor, built to show her edits and turn visitors into video projects.",
+    caseStudy: {
+      role: "Designed and built",
+      challenge:
+        "Jessica edits social media videos, reels, YouTube videos, brand commercials and event highlights for brands, creators and events. She needed a home for her work that feels like her craft and makes it easy for clients to book her.",
+      solution:
+        "A multi-page site styled like a video editor's workspace, with a REC timecode, camera labels and a timeline with video and audio tracks. Her YouTube edits lead the way, followed by her story, her services and a clear path to start a project.",
+      features: [
+        "A work page showcasing her YouTube edits",
+        "A services page covering seven kinds of video editing, from reels and TikToks to motion graphics",
+        "An about page with her story, editing approach and skills",
+        "A project enquiry form asking for service, budget range, deadline and a brief",
+        "Links to her Instagram, Snapchat and YouTube",
+        "A privacy-friendly visit counter that only runs if the visitor agrees",
+      ],
+      outcome: "Live at jessica-portfolio-coral.vercel.app.",
+    },
+  },
   // Facts from the live site (thenathanakan.vercel.app): rendered page copy,
   // its sections and enquiry form, its /api/channel endpoint and generated
   // data/channel.js, and its build (static HTML, CSS and JavaScript on Vercel).
