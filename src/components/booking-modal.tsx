@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import { trackEvent } from "@/lib/track";
+import { prepareWhatsAppWindow } from "@/lib/whatsapp-window";
 import { SERVICES } from "@/lib/capabilities";
 
 type BookingModalContextValue = {
@@ -43,8 +44,10 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const reset = useCallback(() => {
+    setWhatsappUrl("");
     setClientName("");
     setBudget("");
     setDetails("");
@@ -86,6 +89,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
     event.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
+    const whatsapp = prepareWhatsAppWindow();
 
     try {
       const response = await fetch("/api/bookings", {
@@ -100,13 +104,17 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
         throw new Error(data?.error ?? "Something went wrong. Please try again.");
       }
 
-      window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      setWhatsappUrl(data.whatsappUrl);
+      whatsapp.go(data.whatsappUrl);
       setStatus("success");
     } catch (error) {
+      whatsapp.cancel();
       setStatus("error");
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
     }
   }
+
+  const bookedService = SERVICES.find((service) => service.title === presetType);
 
   return (
     <BookingModalContext.Provider value={{ openBooking }}>
@@ -150,10 +158,21 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                     A WhatsApp chat with Elite Tech Solutions should have opened in a new tab. If it
                     didn&apos;t, tap the button below.
                   </p>
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#3d68f5]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden />
+                      Open WhatsApp
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={close}
-                    className="mt-2 min-h-11 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#3d68f5]"
+                    className="min-h-11 rounded-full px-6 py-2.5 text-sm text-muted transition hover:text-fg"
                   >
                     Done
                   </button>
@@ -161,8 +180,10 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div>
-                    <p className="label-mono">New project</p>
-                    <h3 id="booking-title" className="mt-3 text-2xl font-semibold tracking-tight">Tell us about your project</h3>
+                    <p className="label-mono">{bookedService ? "Book a service" : "New project"}</p>
+                    <h3 id="booking-title" className="mt-3 text-2xl font-semibold tracking-tight">
+                      {bookedService ? `Book ${bookedService.title}` : "Tell us about your project"}
+                    </h3>
                     <p className="mt-1 text-sm text-muted">
                       Fill this in and we&apos;ll continue the conversation on WhatsApp.
                     </p>
@@ -205,7 +226,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                   </label>
 
                   <label className="flex flex-col gap-1.5 text-sm">
-                    <span className="font-medium text-fg/90">Type of Website / Project</span>
+                    <span className="font-medium text-fg/90">Service</span>
                     <select
                       required
                       value={projectType}

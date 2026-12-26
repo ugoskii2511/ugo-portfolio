@@ -9,7 +9,7 @@ export const DEFAULT_WHATSAPP_NUMBER = "2349065606430";
 /// scripts/rebrand-content.ts, which wrote these to the database.
 export const DEFAULT_HERO_HEADLINE = "We engineer digital solutions that move businesses forward.";
 export const DEFAULT_HERO_INTRO =
-  "Elite Tech Solutions designs and builds websites, web and mobile applications, AI-powered automation and custom software for businesses, organisations and founders who want technology that works as hard as they do.";
+  "Elite Tech Solutions builds websites, web apps and mobile apps, and creates graphic designs, motion graphics videos and 3D animated videos for businesses and brands.";
 export const DEFAULT_ABOUT_BIO =
   "Elite Tech Solutions (ETS) is a technology company that helps businesses, organisations, startups and individuals solve real problems with well-engineered software.\n\nWe don't simply build websites. We design and engineer the digital systems a business runs on: the website customers find, the platforms teams work in, the payments and data underneath, and the automation that saves hours every week.\n\nEvery engagement starts with understanding how your business works, and ends with technology you own, that performs, and that keeps improving with ongoing support.";
 export const DEFAULT_FOOTER_BIO =

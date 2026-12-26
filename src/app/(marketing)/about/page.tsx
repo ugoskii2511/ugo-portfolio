@@ -20,7 +20,7 @@ import { DEFAULT_ABOUT_BIO, DEFAULT_AVAILABILITY, DEFAULT_CONTACT_EMAIL, getSett
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "Elite Tech Solutions (ETS) is a technology company in Abuja, Nigeria, engineering websites, web and mobile applications, AI-powered automation and custom software. Founded by Ugochukwu Chukwu Christian.",
+    "Elite Tech Solutions (ETS) is a technology company in Abuja, Nigeria. We build websites, web apps and mobile apps, and create graphic design, motion graphics videos and 3D animated videos. Founded by Ugochukwu Chukwu Christian.",
   alternates: { canonical: "/about" },
 };
 

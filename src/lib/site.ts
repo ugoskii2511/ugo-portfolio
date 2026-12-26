@@ -10,7 +10,7 @@ export const SITE_NAME = "Elite Tech Solutions";
 export const SITE_SHORT_NAME = "ETS";
 export const SITE_TAGLINE = "Innovation • Engineering • Excellence";
 export const SITE_DESCRIPTION =
-  "Elite Tech Solutions (ETS) is a technology company engineering websites, web and mobile applications, AI-powered automation and custom software for businesses, organisations, startups and individuals.";
+  "Elite Tech Solutions (ETS) builds websites, web apps and mobile apps, and creates graphic design, motion graphics videos and 3D animated videos that help businesses look good and work well online.";
 
 export const FOUNDER = {
   name: "Ugochukwu Chukwu Christian",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { SERVICES } from "@/lib/capabilities";
 import { trackEvent } from "@/lib/track";
+import { prepareWhatsAppWindow } from "@/lib/whatsapp-window";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -24,6 +25,7 @@ export function ContactForm() {
     event.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
+    const whatsapp = prepareWhatsAppWindow();
     try {
       const response = await fetch("/api/bookings", {
         method: "POST",
@@ -34,9 +36,10 @@ export function ContactForm() {
       if (!response.ok) throw new Error(data?.error ?? "Something went wrong. Please try again.");
       trackEvent("BOOKING_CLICK", `Contact form: ${projectType}`);
       setWhatsappUrl(data.whatsappUrl);
-      window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      whatsapp.go(data.whatsappUrl);
       setStatus("success");
     } catch (error) {
+      whatsapp.cancel();
       setStatus("error");
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
     }

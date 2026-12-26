@@ -2,6 +2,7 @@ import { AppWindow, Box, Clapperboard, Globe, Palette, Smartphone, type LucideIc
 import { FaWhatsapp } from "react-icons/fa6";
 import { clsx } from "clsx";
 import { Reveal } from "@/components/reveal";
+import { BookButton } from "@/components/site/book-button";
 import { SERVICES, type ServiceKey } from "@/lib/capabilities";
 
 export const WHAT_WE_DO_WHATSAPP_URL = "https://wa.me/2349065606430";
@@ -15,7 +16,8 @@ const ICONS: Record<ServiceKey, LucideIcon> = {
   "3d-animation": Box,
 };
 
-/// "What We Do": the six services as cards (1 / 2 / 3 per row) and a
+/// "What We Do": the six services as cards (1 / 2 / 3 per row), each with a
+/// "Book this service" button (booking form, then WhatsApp), and a general
 /// WhatsApp button. Brand colours: royal blue #1746D2, ice blue #DCE8FF,
 /// deep navy #101C3A and white.
 export function WhatWeDo({
@@ -65,6 +67,18 @@ export function WhatWeDo({
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight text-white">{service.title}</h3>
                 <p className="mt-2 text-pretty text-[0.95rem] leading-relaxed text-[#DCE8FF]/80">{service.description}</p>
+                <div className="mt-auto pt-6">
+                  <BookButton
+                    service={service.title}
+                    variant="secondary"
+                    size="sm"
+                    arrow="right"
+                    className="!border-[#1746D2]/70 !text-white hover:!border-[#1746D2] hover:!bg-[#1746D2]"
+                  >
+                    Book this service
+                    <span className="sr-only">: {service.title}</span>
+                  </BookButton>
+                </div>
               </div>
             </Reveal>
           );
