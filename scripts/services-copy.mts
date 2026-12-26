@@ -1,5 +1,5 @@
-/// One-off (2026-12): updates the admin-editable hero intro and site
-/// description in the database to match the six services. Only changes a
+/// One-off (2026-12): updates the admin-editable hero intro, site
+/// description and footer bio in the database to match the six services. Only changes a
 /// field that still holds the previous wording, so admin edits are kept.
 ///
 ///   NODE_OPTIONS=--dns-result-order=ipv6first npx tsx --env-file=.env scripts/services-copy.mts           (dry run)
@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { prisma } from "@/lib/db";
-import { DEFAULT_HERO_INTRO } from "@/lib/content";
+import { DEFAULT_FOOTER_BIO, DEFAULT_HERO_INTRO } from "@/lib/content";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 const apply = process.argv.includes("--apply");
@@ -22,6 +22,10 @@ const FIELDS = {
   siteDescription: {
     from: "Elite Tech Solutions (ETS) is a technology company engineering websites, web and mobile applications, AI-powered automation and custom software for businesses, organisations, startups and individuals.",
     to: SITE_DESCRIPTION,
+  },
+  footerBio: {
+    from: "A technology company engineering websites, applications, AI-powered automation and custom software for businesses, organisations and founders.",
+    to: DEFAULT_FOOTER_BIO,
   },
 } as const;
 

@@ -13,7 +13,7 @@ export const DEFAULT_HERO_INTRO =
 export const DEFAULT_ABOUT_BIO =
   "Elite Tech Solutions (ETS) is a technology company that helps businesses, organisations, startups and individuals solve real problems with well-engineered software.\n\nWe don't simply build websites. We design and engineer the digital systems a business runs on: the website customers find, the platforms teams work in, the payments and data underneath, and the automation that saves hours every week.\n\nEvery engagement starts with understanding how your business works, and ends with technology you own, that performs, and that keeps improving with ongoing support.";
 export const DEFAULT_FOOTER_BIO =
-  "A technology company engineering websites, applications, AI-powered automation and custom software for businesses, organisations and founders.";
+  "We build websites, web apps and mobile apps, and create graphic design, motion graphics videos and 3D animated videos for businesses and brands.";
 export const DEFAULT_AVAILABILITY = "Now taking on new projects";
 
 /// Memoized per request: the layout, its metadata and the page all read
